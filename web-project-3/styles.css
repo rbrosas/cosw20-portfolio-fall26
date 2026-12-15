@@ -1,0 +1,222 @@
+/* Exactly two Google Fonts: Cinzel for headings, Inter for body text */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #0f172a;
+  color: #f1f5f9;
+  margin: 0;
+  padding: 2rem 1rem;
+  line-height: 1.6;
+}
+
+/* Header */
+header {
+  max-width: 1000px;
+  margin: 0 auto 2rem auto;
+  padding: 2rem;
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  text-align: center;
+}
+
+h1, h2 {
+  font-family: 'Cinzel', serif;
+  margin-top: 0;
+  letter-spacing: 0.03em;
+}
+
+h1 {
+  font-size: 2.1rem;
+  color: #f8fafc;
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  color: #cbd5e1;
+  margin: 0;
+  font-size: 1rem;
+}
+
+/* Main Content & About Section */
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.about-collection {
+  background-color: #1e293b;
+  border-left: 5px solid #38bdf8;
+  border-top: 1px solid #334155;
+  border-right: 1px solid #334155;
+  border-bottom: 1px solid #334155;
+  border-radius: 8px;
+  padding: 1.5rem 2rem;
+  margin-bottom: 2rem;
+}
+
+.about-collection h2 {
+  font-size: 1.35rem;
+  color: #38bdf8;
+  margin-bottom: 0.5rem;
+}
+
+.about-collection p {
+  margin: 0;
+  color: #e2e8f0;
+}
+
+/* Table & Caption */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #ffffff;
+  color: #0f172a;
+  border: 2px solid #334155;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+}
+
+caption {
+  font-family: 'Cinzel', serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #f8fafc;
+  background-color: #1e293b;
+  padding: 1rem;
+  border: 1px solid #334155;
+  border-bottom: none;
+  border-radius: 10px 10px 0 0;
+  text-align: left;
+}
+
+th, td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid #94a3b8;
+  vertical-align: middle;
+}
+
+th {
+  background-color: #0f172a;
+  color: #f8fafc;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+}
+
+/* Keeps the miniature book cover aligned neatly to the left of the title */
+.title-cell {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.book-cover {
+  width: 44px;
+  height: 64px;
+  flex-shrink: 0;
+  border-radius: 4px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+}
+
+/* High-Contrast Row Background Gradients */
+tr[class="read"] {
+  background-image: linear-gradient(to right, #dcfce7, #bbf7d0);
+  color: #0f172a;
+}
+
+tr[class="to-read"] {
+  background-image: linear-gradient(to right, #fee2e2, #fecaca);
+  color: #0f172a;
+}
+
+tr[class="in-progress"] {
+  background-image: linear-gradient(to right, #fef3c7, #fde68a);
+  color: #0f172a;
+}
+
+/* All spans inline-block */
+span {
+  display: inline-block;
+}
+
+/* High-Contrast Status Badges */
+tr[class="to-read"] span[class="status"] {
+  border: 1px solid #991b1b;
+  background-image: linear-gradient(135deg, #fecaca, #fca5a5);
+  color: #450a0a;
+}
+
+tr[class="read"] span[class="status"] {
+  border: 1px solid #166534;
+  background-image: linear-gradient(135deg, #bbf7d0, #86efac);
+  color: #052e16;
+}
+
+tr[class="in-progress"] span[class="status"] {
+  border: 1px solid #92400e;
+  background-image: linear-gradient(135deg, #fde68a, #fcd34d);
+  color: #451a03;
+}
+
+/* Dimensions for status and rate containers */
+span[class="status"],
+span[class^="rate"] {
+  height: 28px;
+  width: 112px;
+  padding: 4px 10px;
+  text-align: center;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 18px;
+}
+
+/* Rating dots */
+span[class^="rate"] > span {
+  border: 1px solid #334155;
+  border-radius: 50%;
+  margin: 0 3px;
+  height: 16px;
+  width: 16px;
+  background-color: #f8fafc;
+  vertical-align: middle;
+}
+
+/* Rating levels */
+span[class~="one"] > span:first-child {
+  background-image: linear-gradient(135deg, #fbbf24, #d97706);
+}
+
+span[class~="two"] > span:nth-child(-n+2) {
+  background-image: linear-gradient(135deg, #fbbf24, #d97706);
+}
+
+span[class~="three"] > span {
+  background-image: linear-gradient(135deg, #fbbf24, #d97706);
+}
+
+/* Footer */
+footer {
+  max-width: 1000px;
+  margin: 2rem auto 0 auto;
+  padding: 1.25rem;
+  text-align: center;
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  color: #cbd5e1;
+  font-size: 0.9rem;
+}
+
+footer p {
+  margin: 0;
+}

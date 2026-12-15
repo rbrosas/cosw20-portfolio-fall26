@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blackjack (21) - Learn & Play</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header>
+    <h1>Royal Casino: The Art of Blackjack (21)</h1>
+    <p class="intro-text">
+      Welcome to the ultimate beginner's guide to Blackjack! Whether you are stepping up to a table for the first time or brushing up on your strategy, this page will teach you the core objective of the game, the step by step rules of play, and how card values work complete with an interactive visual display of the deck's most iconic winning hands.
+    </p>
+  </header>
+
+  <main id="playing-cards">
+    
+    <!-- SECTION 1: LEARN THE GAME -->
+    <section class="educational-section">
+      <h2>Learn the Game: Blackjack</h2>
+      
+      <!-- Upload an image to your CodeSandbox workspace named "blackjack-table.jpg" -->
+      <img src="blackjack-table.jpg" alt="Blackjack cards and casino chips on a green felt table" class="theme-image">
+
+      <h2>What the Game Is</h2>
+      <p>
+        Blackjack, also known as <strong>21</strong>, is the most widely played casino banking game in the world. Using standard 52 card decks, players do not compete against each other instead, every player competes directly against the dealer. The primary objective is to assemble a hand whose total point value is closer to 21 than the dealer's hand without exceeding 21 (going "bust").
+      </p>
+
+      <h2>How the Cards Work in Blackjack</h2>
+      <p>
+        In Blackjack, the suit of the card (&spades;, &hearts;, &diams;, &clubs;) does not affect its numerical value. Instead, cards are scored based on their rank:
+      </p>
+      <ul>
+        <li><strong>Number Cards (2 through 10):</strong> Worth their exact face value (e.g., a 7 of Clubs is worth 7 points).</li>
+        <li><strong>Face Cards (Jack, Queen, King):</strong> Each face card is worth exactly <strong>10 points</strong>.</li>
+        <li><strong>Aces (A):</strong> The Ace is the most powerful card in the deck because it is flexible it can count as either <strong>1 point</strong> or <strong>11 points</strong>, depending on which value helps your hand the most without busting.</li>
+      </ul>
+
+      <h2>How to Play It</h2>
+      <ol>
+        <li><strong>Place Your Bet &amp; Deal:</strong> Players place their wagers, and the dealer distributes two cards to each player (usually face-up) and two cards to themselves (one face-up, and one face-down known as the "hole card").</li>
+        <li><strong>Check for a Natural Blackjack:</strong> If your initial two cards consist of an Ace and any 10-point card (10, J, Q, or K), you have an automatic <strong>21 ("Blackjack")</strong> and win immediately unless the dealer also ties with 21.</li>
+        <li><strong>Make Your Move:</strong> On your turn, choose to <strong>Hit</strong> (request an additional card to increase your hand total) or <strong>Stand</strong> (keep your current total and end your turn). If your total goes over 21, you immediately "bust" and lose the round.</li>
+        <li><strong>The Dealer's Turn:</strong> Once all players stand, the dealer reveals their hidden hole card. By casino rules, the dealer must hit until their cards total 17 or higher.</li>
+        <li><strong>Payout &amp; Resolution:</strong> If you didn't bust and your hand total beats the dealer's total (or if the dealer busts), you win the round!</li>
+      </ol>
+      
+      <h2 class="cards-heading">Section 2: Iconic Blackjack Cards</h2>
+      <p class="cards-subtext">
+        Below are the four royal cornerstones of a winning Blackjack deck: the flexible Ace of Spades and the three 10-point Face Cards that combine with it to create an instant 21.
+      </p>
+    </section>
+
+    <!-- SECTION 2: THE CARDS (Meets all 18 FCC Tests) -->
+    <!-- Card 1: Ace of Spades -->
+    <div class="card">
+      <div class="left">A<br>&spades;</div>
+      <div class="middle">
+        <span>&spades;</span>
+      </div>
+      <div class="right">A<br>&spades;</div>
+    </div>
+
+    <!-- Card 2: King of Hearts -->
+    <div class="card red-card">
+      <div class="left">K<br>&hearts;</div>
+      <div class="middle">
+        <span>&hearts;</span>
+        <span>&hearts;</span>
+      </div>
+      <div class="right">K<br>&hearts;</div>
+    </div>
+
+    <!-- Card 3: Queen of Diamonds -->
+    <div class="card red-card">
+      <div class="left">Q<br>&diams;</div>
+      <div class="middle">
+        <span>&diams;</span>
+        <span>&diams;</span>
+      </div>
+      <div class="right">Q<br>&diams;</div>
+    </div>
+
+    <!-- Card 4: Jack of Clubs -->
+    <div class="card">
+      <div class="left">J<br>&clubs;</div>
+      <div class="middle">
+        <span>&clubs;</span>
+        <span>&clubs;</span>
+      </div>
+      <div class="right">J<br>&clubs;</div>
+    </div>
+
+  </main>
+
+  <footer>
+    <p>Created by Raul Barrera Rosas | Course: COSW 20 | Fall 2026 (October 2026)</p>
+  </footer>
+
+</body>
+</html>

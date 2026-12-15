@@ -1,0 +1,416 @@
+@charset "UTF-8";
+/* Call of Duty: Modern Warfare Style Pause Menu */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  color: #e2e8f0;
+  background-color: #0b0f15;
+  background-image: linear-gradient(
+      rgba(11, 15, 21, 0.85),
+      rgba(11, 15, 21, 0.85)
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.3) 2px,
+      rgba(0, 0, 0, 0.3) 4px
+    );
+}
+
+h1,
+h2,
+.game {
+  font-family: "Impact", "Arial Black", sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.screen {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+
+.pause-header {
+  text-align: left;
+  margin-bottom: 24px;
+  border-left: 4px solid #38bdf8;
+  padding-left: 16px;
+}
+
+.game {
+  margin: 0 0 4px;
+  font-size: 0.85rem;
+  letter-spacing: 0.3em;
+  color: #38bdf8;
+  font-weight: 700;
+}
+
+h1 {
+  margin: 0;
+  font-size: 2.75rem;
+  color: #f8fafc;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+h2 {
+  margin: 0 0 16px;
+  font-size: 1.25rem;
+  line-height: 1.4;
+  color: #38bdf8;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+  padding-bottom: 8px;
+}
+
+/* Task 1: Lay out the screen */
+.pause-body {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.menu {
+  flex: 1 1 240px;
+}
+
+.menu ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+main {
+  flex: 3 1 450px;
+}
+
+.panel {
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid #1e293b;
+  border-left: 3px solid #38bdf8;
+  border-radius: 4px;
+  padding: 28px;
+  display: none;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+}
+
+/* Show default panel if none targeted */
+.panel:first-of-type {
+  display: block;
+}
+
+/* Task 2: Make the menu react */
+.menu a {
+  display: block;
+  padding: 12px 18px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  text-decoration: none;
+  color: #94a3b8;
+  background: rgba(30, 41, 59, 0.5);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.menu a:hover,
+.menu a:focus-visible {
+  background: rgba(56, 189, 248, 0.15);
+  color: #f8fafc;
+  border-color: rgba(56, 189, 248, 0.4);
+  padding-left: 24px;
+}
+
+.menu a:focus-visible {
+  outline: none;
+}
+
+.menu a:active {
+  background: rgba(56, 189, 248, 0.25);
+}
+
+/* Task 3: Add the cursor arrow */
+.menu a::before {
+  content: "■";
+  font-size: 0.6rem;
+  opacity: 0;
+  margin-right: 12px;
+  display: inline-block;
+  vertical-align: middle;
+  color: #38bdf8;
+  transition: opacity 0.2s ease;
+}
+
+.menu a:hover::before,
+.menu a:focus-visible::before {
+  opacity: 1;
+}
+
+/* Task 4: Mark the selected item */
+.menu a[aria-current="true"] {
+  background: rgba(56, 189, 248, 0.1);
+  border-color: #38bdf8;
+  color: #f8fafc;
+}
+
+.menu a[aria-current="true"]::before {
+  opacity: 1;
+}
+
+/* Task 5: Highlight the panel you jumped to */
+.panel:target {
+  display: block;
+  border-color: #38bdf8;
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.15),
+    inset 0 0 15px rgba(56, 189, 248, 0.05);
+}
+
+.panel:target h2::before {
+  content: "// ";
+  color: #38bdf8;
+}
+
+/* Task 6: Style things by their position */
+.inventory {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.inventory th,
+.inventory td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid #1e293b;
+}
+
+.inventory th {
+  color: #38bdf8;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.8rem;
+}
+
+.inventory tbody tr:nth-child(even) {
+  background-color: rgba(30, 41, 59, 0.3);
+}
+
+.inventory td:first-child {
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.checkpoints {
+  margin: 0 0 16px 20px;
+  padding: 0;
+  color: #64748b;
+}
+
+.checkpoints li:nth-child(-n + 2) {
+  color: #38bdf8;
+  font-weight: 600;
+}
+
+.checkpoints li:nth-child(-n + 2)::after {
+  content: " [SECURED]";
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+}
+
+.checkpoints li:nth-child(3) {
+  border: 1px solid #38bdf8;
+  padding: 6px 12px;
+  border-radius: 4px;
+  display: inline-block;
+  background: rgba(56, 189, 248, 0.1);
+  color: #f8fafc;
+  font-weight: bold;
+}
+
+.checkpoints li:nth-child(3)::after {
+  content: " <-- CURRENT OBJECTIVE";
+  color: #38bdf8;
+  font-size: 0.8rem;
+}
+
+.checkpoints li:last-child {
+  border-bottom: 1px dashed #475569;
+  padding-bottom: 6px;
+}
+
+/* Task 7: Build the settings switches */
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.toggle {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.toggle input[type="checkbox"] {
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  position: absolute;
+}
+
+.toggle label::before {
+  content: "";
+  display: inline-block;
+  width: 44px;
+  height: 22px;
+  background: #1e293b;
+  border: 1px solid #475569;
+  border-radius: 2px;
+  vertical-align: middle;
+  margin-right: 8px;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.toggle label::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 14px;
+  background: #94a3b8;
+  border-radius: 1px;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.toggle input:checked + label::before {
+  background: rgba(56, 189, 248, 0.2);
+  border-color: #38bdf8;
+}
+
+.toggle input:checked + label::after {
+  transform: translate(22px, -50%);
+  background: #38bdf8;
+}
+
+.toggle input:disabled + label {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.field label {
+  font-size: 0.85rem;
+  color: #38bdf8;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+}
+
+.field input[type="text"] {
+  padding: 10px 14px;
+  background: #0b0f15;
+  border: 1px solid #1e293b;
+  border-radius: 4px;
+  color: #f8fafc;
+  font-size: 0.95rem;
+}
+
+.field input[type="text"]:focus {
+  outline: none;
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
+}
+
+.field input[type="text"]:user-invalid {
+  border-color: #ef4444;
+}
+
+.hint {
+  font-size: 0.8rem;
+  color: #64748b;
+  margin: 0;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.btn {
+  padding: 10px 20px;
+  background: #38bdf8;
+  color: #0b0f15;
+  border: none;
+  border-radius: 2px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.85rem;
+  transition: background-color 0.2s;
+}
+
+.btn:hover {
+  background: #7dd3fc;
+}
+
+.btn:disabled {
+  background: #1e293b;
+  color: #475569;
+  cursor: not-allowed;
+}
+
+/* Task 8: Style the help link in LoVe HAte order */
+.pause-footer {
+  text-align: left;
+  margin-top: 32px;
+  font-size: 0.85rem;
+  color: #64748b;
+  border-top: 1px solid #1e293b;
+  padding-top: 16px;
+}
+
+.pause-footer a:link {
+  color: #38bdf8;
+  text-decoration: none;
+}
+
+.pause-footer a:visited {
+  color: #0284c7;
+}
+
+.pause-footer a:hover {
+  color: #f8fafc;
+  text-decoration: underline;
+}
+
+.pause-footer a:active {
+  color: #ef4444;
+}

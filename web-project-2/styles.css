@@ -1,0 +1,193 @@
+/* Requirement: Exactly two Google Fonts imported via @import at the top of CSS */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Montserrat:wght@400;500;700&display=swap');
+
+/* Universal Box Model Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Deliberate Casino Felt Theme & Typography */
+body {
+  font-family: 'Montserrat', sans-serif;
+  background-color: #0b3b24; /* Deep casino felt green */
+  background-image: radial-gradient(circle at center, #145938 0%, #072617 100%);
+  color: #f7f4e9;
+  line-height: 1.6;
+  padding: 30px 20px;
+}
+
+h1, h2 {
+  font-family: 'Cinzel', serif;
+  color: #d4af37; /* Metallic casino gold */
+  letter-spacing: 1px;
+}
+
+/* Header Styling */
+header {
+  max-width: 1000px;
+  margin: 0 auto 30px auto;
+  padding: 30px;
+  background-color: rgba(0, 0, 0, 0.45);
+  border: 2px solid #d4af37;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+}
+
+header h1 {
+  font-size: 2.4rem;
+  margin-bottom: 15px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.intro-text {
+  font-size: 1.05rem;
+  max-width: 800px;
+  margin: 0 auto;
+  color: #e8e4d5;
+}
+
+/* =========================================================
+   FCC TEST CASES #8, #9, #10, #11: #playing-cards Container
+   ========================================================= */
+#playing-cards {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 10px;
+}
+
+/* Section 1: Educational Section (Spans 100% width inside flex container) */
+.educational-section {
+  flex-basis: 100%;
+  background-color: rgba(7, 30, 18, 0.85);
+  border: 2px solid #d4af37;
+  border-radius: 12px;
+  padding: 35px;
+  margin-bottom: 15px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.educational-section h2 {
+  font-size: 1.6rem;
+  margin-top: 25px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+  padding-bottom: 6px;
+}
+
+.educational-section h2:first-of-type {
+  margin-top: 0;
+}
+
+.educational-section p {
+  margin-bottom: 15px;
+}
+
+.educational-section ul,
+.educational-section ol {
+  margin: 15px 0 20px 30px;
+  padding-left: 10px;
+}
+
+.educational-section li {
+  margin-bottom: 10px;
+}
+
+/* Theme Image Styling */
+.theme-image {
+  display: block;
+  width: 100%;
+  max-width: 550px;
+  height: auto;
+  margin: 20px auto;
+  border: 3px solid #d4af37;
+  border-radius: 8px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.6);
+}
+
+.cards-heading {
+  text-align: center;
+  margin-top: 35px;
+}
+
+.cards-subtext {
+  text-align: center;
+  color: #e8e4d5;
+  margin-bottom: 0;
+}
+
+/* =========================================================
+   FCC TEST CASES #3, #12, #13: .card Element
+   ========================================================= */
+.card {
+  width: 200px;
+  height: 300px;
+  display: flex;
+  justify-content: space-between;
+  background-color: #ffffff;
+  color: #1a1a1a;
+  border: 3px solid #d4af37;
+  border-radius: 14px;
+  padding: 15px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+  font-family: 'Cinzel', serif;
+  font-weight: 800;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.7);
+}
+
+/* Color Modifier for Hearts & Diamonds */
+.red-card {
+  color: #c91e1e;
+}
+
+/* =========================================================
+   FCC TEST CASES #14, #15, #16, #17, #18: Card Child Divs
+   ========================================================= */
+.left {
+  align-self: flex-start;
+  font-size: 1.5rem;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.middle {
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  font-size: 3.5rem;
+  line-height: 1.1;
+  text-align: center;
+  gap: 10px;
+}
+
+.right {
+  align-self: flex-end;
+  font-size: 1.5rem;
+  line-height: 1.1;
+  text-align: center;
+  transform: rotate(180deg); /* Classic upside-down bottom-right corner */
+}
+
+/* Footer Styling */
+footer {
+  max-width: 1000px;
+  margin: 40px auto 0 auto;
+  padding: 20px;
+  background-color: rgba(0, 0, 0, 0.5);
+  border-top: 2px solid #d4af37;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 0.95rem;
+  color: #d4af37;
+}

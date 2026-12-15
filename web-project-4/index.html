@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tailwind CSS Documentation</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav id="navbar">
+    <header>Tailwind CSS Guide</header>
+    <a class="nav-link" href="#Getting_Started">Getting Started</a>
+    <a class="nav-link" href="#Core_Utility_Classes">Core Utility Classes</a>
+    <a class="nav-link" href="#Responsive_Design">Responsive Design</a>
+    <a class="nav-link" href="#Layout_with_Flex_and_Grid">Layout with Flex and Grid</a>
+    <a class="nav-link" href="#Colors_and_Custom_Themes">Colors and Custom Themes</a>
+    <a class="nav-link" href="#Hover_and_Focus_States">Hover and Focus States</a>
+  </nav>
+
+  <header class="page-header">
+    <h1>Tailwind CSS Documentation</h1>
+    <p class="subtitle">A simple guide to styling web pages directly in your HTML.</p>
+  </header>
+
+  <main id="main-doc">
+    <figure class="hero-figure">
+      <img src="tailwind-banner.jpg" alt="Pastel illustration showing web layout cards and color blocks" />
+      <figcaption>Tailwind lets you snap small style blocks together right inside your markup.</figcaption>
+    </figure>
+
+    <section class="main-section" id="Getting_Started">
+      <header>Getting Started</header>
+      <p>When you build a normal website you usually jump back and forth between your HTML file and a huge stylesheet just to change padding or tweak a color. Tailwind flips that whole workflow on its head.</p>
+      <p>Instead of making up custom class names for every box on the page you apply tiny ready made classes straight onto your HTML elements as shown in the <a href="https://tailwindcss.com/docs" target="_blank" rel="noopener noreferrer">official Tailwind CSS docs</a>. It feels weird at first. After ten minutes you won't want to go back.</p>
+      <p>To test Tailwind fast in a small project you can use the <a href="https://tailwindcss.com/docs/installation/tailwind-cli" target="_blank" rel="noopener noreferrer">Tailwind CLI</a> to scan your files and build only the CSS rules you actually used.</p>
+      <pre><code>npm install tailwindcss @tailwindcss/cli
+npx @tailwindcss/cli -i ./src/input.css -o ./src/output.css --watch</code></pre>
+      <p>Once your build is running you drop one import line inside your CSS file and link the output file in your HTML head.</p>
+      <pre><code>@import "tailwindcss";</code></pre>
+      <ul>
+        <li>You don't waste time inventing class names like cardWrapperTwo or bigHeroBox.</li>
+        <li>Your final CSS file stays tiny because unused classes get stripped out automatically.</li>
+      </ul>
+    </section>
+
+    <section class="main-section" id="Core_Utility_Classes">
+      <header>Core Utility Classes</header>
+      <p>Every utility class in Tailwind handles one small job like adding margin or setting a font size or rounding corners according to the <a href="https://tailwindcss.com/docs/styling-with-utility-classes" target="_blank" rel="noopener noreferrer">utility classes guide</a>. Because each class does one clear thing you can read an HTML tag and immediately picture what it looks like.</p>
+      <p>Spacing classes follow a clean number scale where each step equals 0.25rem. So <code>p-4</code> adds 1rem of padding on every side while <code>mt-6</code> pushes an element down from the top by 1.5rem. Easy to remember.</p>
+      <pre><code>&lt;article class="bg-white p-6 rounded-xl shadow-md max-w-md"&gt;
+  &lt;h2 class="text-xl font-bold text-purple-900"&gt;Pastel Note&lt;/h2&gt;
+  &lt;p class="mt-2 text-slate-600"&gt;Clean spacing with zero extra CSS.&lt;/p&gt;
+&lt;/article&gt;</code></pre>
+      <p>Changing a single number updates the layout right away without breaking some other section on another page.</p>
+      <ul>
+        <li><code>p-4</code> and <code>px-6</code> control inner padding on all sides or left and right.</li>
+        <li><code>m-4</code> and <code>mx-auto</code> handle outer margins and center block elements.</li>
+        <li><code>text-lg</code> and <code>font-semibold</code> adjust text size and weight.</li>
+        <li><code>rounded-xl</code> and <code>shadow-md</code> add soft corners and depth.</li>
+      </ul>
+    </section>
+
+    <section class="main-section" id="Responsive_Design">
+      <header>Responsive Design</header>
+      <p>Writing media queries by hand for every card and header gets messy fast when a site grows past a few sections. Tailwind solves this with a mobile first prefix system explained in the <a href="https://tailwindcss.com/docs/responsive-design" target="_blank" rel="noopener noreferrer">responsive design docs</a>.</p>
+      <p>Unprefixed classes always apply to small phone screens first. Then you attach a short screen prefix whenever you want that style to change on a wider tablet or desktop monitor. That keeps your HTML readable.</p>
+      <pre><code>&lt;div class="text-sm md:text-base lg:text-lg p-4 md:p-8"&gt;
+  This box grows its padding and text size as the screen gets wider.
+&lt;/div&gt;</code></pre>
+      <p>Here are the built in screen widths Tailwind gives you out of the box.</p>
+      <ul>
+        <li><code>sm</code> starts at 640px for larger phones.</li>
+        <li><code>md</code> starts at 768px for tablets.</li>
+        <li><code>lg</code> starts at 1024px for laptops.</li>
+        <li><code>xl</code> starts at 1280px for wide desktop screens.</li>
+        <li><code>2xl</code> starts at 1536px for extra large monitors.</li>
+      </ul>
+    </section>
+
+    <section class="main-section" id="Layout_with_Flex_and_Grid">
+      <header>Layout with Flex and Grid</header>
+      <p>Building page layouts is usually the hardest part of CSS when you're learning web design. With Tailwind you turn any container into a flex row or a multi column grid by adding two short classes.</p>
+      <p>For a simple navigation bar or button group you put <code>flex</code> with <code>items-center</code> and <code>justify-between</code> on the parent tag. Everything lines up right away.</p>
+      <pre><code>&lt;section class="grid grid-cols-1 md:grid-cols-3 gap-6"&gt;
+  &lt;article class="p-4 bg-rose-50 rounded-lg"&gt;Card One&lt;/article&gt;
+  &lt;article class="p-4 bg-purple-50 rounded-lg"&gt;Card Two&lt;/article&gt;
+  &lt;article class="p-4 bg-teal-50 rounded-lg"&gt;Card Three&lt;/article&gt;
+&lt;/section&gt;</code></pre>
+      <p>Notice how that grid stacks into one column on phones and opens up into three even columns at the <code>md</code> breakpoint. You didn't have to write a single media query block.</p>
+    </section>
+
+    <section class="main-section" id="Colors_and_Custom_Themes">
+      <header>Colors and Custom Themes</header>
+      <p>Tailwind ships with a massive palette where every color runs from super light 50 shades all the way down to deep 950 tones. Soft pastel shades live near 50 and 100 and 200 so you can pair gentle backgrounds with darker 800 text that stays easy to read.</p>
+      <p>But what if your project needs brand colors that aren't in the default list? In <a href="https://tailwindcss.com/blog/tailwindcss-v4" target="_blank" rel="noopener noreferrer">Tailwind CSS v4</a> you define custom design tokens right inside your CSS file using a <code>@theme</code> block as covered in the <a href="https://tailwindcss.com/docs/adding-custom-styles" target="_blank" rel="noopener noreferrer">custom styles guide</a>.</p>
+      <pre><code>@theme {
+  --color-pastel-pink: #f8d7e3;
+  --color-pastel-mint: #d7f2e9;
+  --color-pastel-plum: #6c5b8c;
+}</code></pre>
+      <p>Once you add those lines Tailwind creates classes like <code>bg-pastel-pink</code> and <code>text-pastel-plum</code> automatically. No config headache at all.</p>
+    </section>
+
+    <section class="main-section" id="Hover_and_Focus_States">
+      <header>Hover and Focus States</header>
+      <p>Good interfaces react when a visitor moves their mouse over a button or tabs through links with a keyboard. Tailwind lets you style those interactive states with simple prefixes right next to your normal classes.</p>
+      <p>Add <code>hover:</code> before a background color to shift a button smoothly when someone points at it. Use <code>focus:</code> to show a clear outline for keyboard users so nobody loses track of where they are on the page.</p>
+      <pre><code>&lt;button class="bg-purple-200 text-purple-900 px-5 py-2 rounded-full hover:bg-pink-200 focus:outline-2 focus:outline-purple-500 transition"&gt;
+  Save Changes
+&lt;/button&gt;</code></pre>
+      <p>And because you can stack prefixes together you can even combine screen sizes with hover states like <code>md:hover:scale-105</code>. Small pieces make big things simple.</p>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <p>Created by Raul Barrera for COSW 20</p>
+    <p>Fall 2026 | 11/22/2026</p>
+    <p>Reference <a href="https://tailwindcss.com/docs" target="_blank" rel="noopener noreferrer">Tailwind CSS Official Documentation</a></p>
+  </footer>
+</body>
+</html>

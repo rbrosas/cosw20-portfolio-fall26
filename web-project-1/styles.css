@@ -1,0 +1,128 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Open Sans', sans-serif;
+  color: #1a1a1a;
+  background-color: #ffffff;
+  margin: 20px 30px;
+  line-height: 1.5;
+}
+
+header {
+  margin-bottom: 15px;
+}
+
+h1#title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.8rem;
+  color: #1b4332;
+  margin-bottom: 10px;
+}
+
+.theme-img {
+  max-width: 420px;
+  width: 100%;
+  height: auto;
+  display: block;
+  margin-bottom: 15px;
+  border-radius: 4px;
+}
+
+main {
+  max-width: 750px;
+}
+
+p#description {
+  margin-bottom: 20px;
+  font-size: 1rem;
+}
+
+/* Form layout matching the bare-bones student example */
+form#survey-form {
+  margin-bottom: 30px;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+/* Inline styling for text/email/number labels */
+.inline-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.inline-group label {
+  font-size: 1rem;
+}
+
+.inline-group input {
+  padding: 4px 6px;
+  font-size: 0.95rem;
+  border: 1px solid #767676;
+}
+
+/* Block question labels */
+.question-title {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+select {
+  padding: 3px 6px;
+  font-size: 0.95rem;
+  border: 1px solid #767676;
+}
+
+/* Radio buttons and checkboxes */
+.option-item {
+  display: block;
+  margin: 4px 0;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.option-item input {
+  margin-right: 6px;
+}
+
+textarea {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  padding: 6px;
+  font-family: 'Open Sans', sans-serif;
+  font-size: 0.95rem;
+  border: 1px solid #767676;
+}
+
+/* Classic beginner submit button */
+button#submit {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.95rem;
+  padding: 4px 14px;
+  cursor: pointer;
+  margin-top: 8px;
+  background-color: #f0f0f0;
+  border: 1px solid #767676;
+  border-radius: 2px;
+}
+
+button#submit:hover {
+  background-color: #e5e5e5;
+}
+
+/* Footer matching the screenshot */
+footer {
+  margin-top: 40px;
+  text-align: center;
+  color: #0d9488;
+  font-size: 0.9rem;
+}

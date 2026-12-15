@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>World Cup Survey Form</title>
+  <!-- Link to your styles.css file -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Semantic Header: Contains title and theme image -->
+  <header>
+    <h1 id="title">FIFA World Cup Fan Experience Survey</h1>
+    <img 
+      class="theme-img" 
+      src="https://images.pexels.com/photos/31160095/pexels-photo-31160095.jpeg" 
+      alt="Soccer match inside an illuminated stadium">
+  </header>
+
+  <!-- Semantic Main: Contains introductory paragraph and the full form -->
+  <main>
+    <p id="description">
+      Share your impressions, highlight matches, and favorite player performances from the tournament. Your feedback helps us shape future soccer fan surveys!
+    </p>
+
+    <form id="survey-form">
+      
+      <!-- Name Field -->
+      <div class="form-group">
+        <label id="name-label" class="field-title" for="name">Full Name</label>
+        <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+      </div>
+
+      <!-- Email Field -->
+      <div class="form-group">
+        <label id="email-label" class="field-title" for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+      </div>
+
+      <!-- Number Field -->
+      <div class="form-group">
+        <label id="number-label" class="field-title" for="number">Age</label>
+        <input type="number" id="number" name="number" min="1" max="100" placeholder="Number of matches (1-100)">
+      </div>
+
+      <!-- Dropdown 1: How far did your team make it? -->
+      <div class="form-group">
+        <label class="field-title" for="dropdown">How far did your team make it?</label>
+        <select id="dropdown" name="tournament_stage">
+          <option value="" disabled selected>Select an option</option>
+          <option value="group_stage">Group Stage</option>
+          <option value="round_of_32">Round of 32</option>
+          <option value="round_of_16">Round of 16</option>
+          <option value="quarter_finals">Quarter Finals</option>
+          <option value="semi_finals">Semi Finals</option>
+          <option value="finals">Finals</option>
+        </select>
+      </div>
+
+      <!-- Radio Buttons: Best player performance -->
+      <div class="form-group">
+        <p class="question-text">Out of these 3 players, who did you think had the best performance this World Cup?</p>
+        <label class="option-item">
+          <input type="radio" name="best_player" value="haaland">
+          Haaland
+        </label>
+        <label class="option-item">
+          <input type="radio" name="best_player" value="jude_bellingham">
+          Jude Bellingham
+        </label>
+        <label class="option-item">
+          <input type="radio" name="best_player" value="lamine_yamal">
+          Lamine Yamal
+        </label>
+      </div>
+
+      <!-- Dropdown 2: How did you watch the games? -->
+      <div class="form-group">
+        <label class="field-title" for="watch-method">How did you watch the games?</label>
+        <select id="watch-method" name="watch_method">
+          <option value="home_tv">At home on my T.V</option>
+          <option value="watch_party">At a restaurant/watch party with friends</option>
+          <option value="in_person">I went in person to every match cause I got it like that</option>
+        </select>
+      </div>
+
+      <!-- Checkboxes: Entertaining matches -->
+      <div class="form-group">
+        <p class="question-text">Which of these matches did you find the most entertaining? (Select all that apply)</p>
+        <label class="option-item">
+          <input type="checkbox" name="matches" value="argentina_spain">
+          Argentina vs Spain
+        </label>
+        <label class="option-item">
+          <input type="checkbox" name="matches" value="france_england">
+          France vs England
+        </label>
+        <label class="option-item">
+          <input type="checkbox" name="matches" value="mexico_england">
+          Mexico vs England
+        </label>
+        <label class="option-item">
+          <input type="checkbox" name="matches" value="argentina_cabo_verde">
+          Argentina vs Cabo Verde
+        </label>
+        <label class="option-item">
+          <input type="checkbox" name="matches" value="mexico_ecuador">
+          Mexico vs Ecuador
+        </label>
+        <label class="option-item">
+          <input type="checkbox" name="matches" value="argentina_egypt">
+          Argentina vs Egypt
+        </label>
+      </div>
+
+      <!-- Textarea: Comments / Suggestions -->
+      <div class="form-group">
+        <label class="field-title" for="comments">Any suggestions to help improve future World Cup surveys?</label>
+        <textarea id="comments" name="comments" rows="4" placeholder="Share your suggestions or tournament thoughts..."></textarea>
+      </div>
+
+      <!-- Submit Button -->
+      <button type="submit" id="submit">Submit Survey</button>
+
+    </form>
+  </main>
+
+  <!-- Semantic Footer: Student Name, Course, and Term -->
+  <footer>
+    <p>Raul Barrera Rosas &bull; COSW 20 &bull; Fall 2026</p>
+  </footer>
+
+</body>
+</html>

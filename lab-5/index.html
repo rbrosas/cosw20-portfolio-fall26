@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Paused | Modern Warfare</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="screen">
+      <header class="pause-header">
+        <p class="game">Task Force 141</p>
+        <h1>Mission Paused</h1>
+      </header>
+      <div class="pause-body">
+        <nav class="menu" aria-label="Pause menu">
+          <ul>
+            <li><a href="#resume" aria-current="true">Resume</a></li>
+            <li><a href="#inventory">Loadout</a></li>
+            <li><a href="#map">Tactical Map</a></li>
+            <li><a href="#settings">Settings</a></li>
+            <li><a href="#quit">Abort Mission</a></li>
+          </ul>
+        </nav>
+        <main>
+          <section id="resume" class="panel">
+            <h2>Resume Operation</h2>
+            <p>
+              Sector 4: Verdansk Outskirts. Objective in progress. Hostile
+              forces are 2 klicks out. Your armor is at 62% and you have three
+              frag grenades left.
+            </p>
+          </section>
+          <section id="inventory" class="panel">
+            <h2>Loadout & Gear</h2>
+            <table class="inventory">
+              <thead>
+                <tr>
+                  <th scope="col">Item</th>
+                  <th scope="col">Qty</th>
+                  <th scope="col">Effect</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Armor plate</td>
+                  <td>3</td>
+                  <td>Restores 50 armor points</td>
+                </tr>
+                <tr>
+                  <td>Smoke grenade</td>
+                  <td>1</td>
+                  <td>Obscures vision for cover</td>
+                </tr>
+                <tr>
+                  <td>Stim shot</td>
+                  <td>2</td>
+                  <td>Instantly heals tactical wounds</td>
+                </tr>
+                <tr>
+                  <td>Claymore mine</td>
+                  <td>0</td>
+                  <td>Proximity-triggered explosive</td>
+                </tr>
+                <tr>
+                  <td>Heartbeat sensor</td>
+                  <td>1</td>
+                  <td>Detects nearby signatures for 2 seconds</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+          <section id="map" class="panel">
+            <h2>Tactical Map</h2>
+            <ol class="checkpoints">
+              <li>LZ Alpha: Extraction Point</li>
+              <li>Sector 7: Radio Tower</li>
+              <li>Abandoned Depot</li>
+              <li>Overpass Bridge</li>
+              <li>Extraction LZ</li>
+            </ol>
+            <p>
+              Two sectors cleared. Abandoned Depot has a hidden bypass route if
+              you carry a heartbeat sensor.
+            </p>
+          </section>
+          <section id="settings" class="panel">
+            <h2>Settings</h2>
+            <form class="settings">
+              <div class="toggle">
+                <input type="checkbox" id="music" checked /><label for="music"
+                  >Music</label
+                >
+              </div>
+              <div class="toggle">
+                <input type="checkbox" id="vibration" /><label for="vibration"
+                  >Controller vibration</label
+                >
+              </div>
+              <div class="toggle">
+                <input type="checkbox" id="subtitles" checked /><label
+                  for="subtitles"
+                  >Subtitles</label
+                >
+              </div>
+              <div class="toggle">
+                <input type="checkbox" id="hardcore" disabled /><label
+                  for="hardcore"
+                  >Realism mode (complete campaign to unlock)</label
+                >
+              </div>
+              <div class="field">
+                <label for="tag">Operator tag</label>
+                <input
+                  type="text"
+                  id="tag"
+                  required
+                  minlength="3"
+                  maxlength="12"
+                  placeholder="3–12 characters"
+                />
+                <p class="hint">Shown above your soldier in multiplayer.</p>
+              </div>
+            </form>
+          </section>
+          <section id="quit" class="panel">
+            <h2>Abort Mission?</h2>
+            <p>Current tactical progress will be lost.</p>
+            <div class="actions">
+              <a href="#resume" class="btn">Return to combat</a>
+              <button type="button" class="btn" disabled>
+                Save and quit (not available in combat)
+              </button>
+            </div>
+          </section>
+        </main>
+      </div>
+      <footer class="pause-footer">
+        <p>
+          Need tactical assistance? Read the
+          <a
+            href="https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-classes"
+            >combat manual</a
+          >.
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>
